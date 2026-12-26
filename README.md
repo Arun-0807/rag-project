@@ -1,86 +1,158 @@
-# Simple RAG — Beginner Friendly
 
-This small project demonstrates a beginner-friendly Retrieval-Augmented Generation
-(RAG) pipeline using Python, Streamlit, ChromaDB, Ollama, and simple text processing.
+# 📚 RAG Document Question Answering System
 
-## What this project shows
-- Upload a TXT file and extract text.
-- Split the text into chunks (chunk size 500, overlap 50).
-- Create embeddings for chunks using Ollama's `nomic-embed-text` model.
-- Store vectors and chunks in a local ChromaDB database.
-- Retrieve the top-3 relevant chunks for a user question and show them.
-- Generate a final answer with Ollama's `llama3.2:1b` using only the retrieved context.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6F61?style=flat)
+![AI](https://img.shields.io/badge/AI-RAG-blue)
 
-## Files
-- `app.py` — Streamlit user interface (upload, process, ask questions).
-- `rag.py` — Helper functions: text extraction, chunking, embedding calls,
-	ChromaDB storage and retrieval, and calling Ollama for generation.
-- `requirements.txt` — Python dependencies.
-- `chroma_db/` — Folder where ChromaDB persists the vector database (created at runtime).
+## 🚀 Project Overview
 
-## Quick setup (Windows PowerShell)
+A Retrieval-Augmented Generation (RAG) application that allows users to upload text documents and ask questions about their contents.
 
-1) Create and activate a virtual environment
+The system retrieves relevant document chunks using vector similarity search and generates context-based answers using a locally running Large Language Model (LLM).
+
+## 🎯 Problem Statement
+
+Traditional LLMs may generate inaccurate answers or lack access to specific document information.
+
+This project addresses these limitations by retrieving relevant information from uploaded documents before generating an answer.
+
+## ✨ Key Features
+
+- TXT document upload
+- Automatic text extraction
+- Text chunking with overlap
+- Vector embedding generation
+- Persistent ChromaDB storage
+- Top-3 relevant chunk retrieval
+- Context-based answer generation
+- Interactive Streamlit interface
+- Local LLM integration using Ollama
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Core programming |
+| Streamlit | Web interface |
+| ChromaDB | Vector database |
+| Ollama | Local model execution |
+| Nomic Embed Text | Text embeddings |
+| Llama 3.2:1B | Answer generation |
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Upload TXT Document] --> B[Text Extraction]
+    B --> C[Text Chunking]
+    C --> D[Embedding Generation]
+    D --> E[(ChromaDB)]
+    F[User Question] --> G[Query Embedding]
+    G --> H[Similarity Search]
+    E --> H
+    H --> I[Top 3 Relevant Chunks]
+    I --> J[Ollama Llama 3.2]
+    F --> J
+    J --> K[Final Answer]
+```
+
+## ⚙️ How It Works
+
+1. User uploads a text document.
+2. The system extracts and splits the text into chunks.
+3. Ollama generates vector embeddings.
+4. ChromaDB stores the embeddings and text.
+5. User enters a question.
+6. The system retrieves the three most relevant chunks.
+7. Llama generates an answer using the retrieved context.
+
+## 📂 Project Structure
+
+```text
+rag-project/
+├── app.py
+├── rag.py
+├── requirements.txt
+├── README.md
+└── chroma_db/
+```
+
+## 💻 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Arun-0807/rag-project.git
+cd rag-project
+```
+
+### 2. Create Virtual Environment
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -U pip
 ```
 
-2) Install Python dependencies
+### 3. Install Dependencies
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-3) Run Ollama and pull required models
-
-Start your Ollama server following Ollama's documentation. Then pull the models used by
-this project:
+### 4. Install Ollama Models
 
 ```powershell
 ollama pull nomic-embed-text
 ollama pull llama3.2:1b
 ```
 
-4) Set `OLLAMA_URL` if your Ollama server is not at the default `http://localhost:11434`
+Ensure the Ollama server is running.
 
-```powershell
-setx OLLAMA_URL "http://your-ollama-host:11434"
-```
-
-5) Run the Streamlit app
+### 5. Run the Application
 
 ```powershell
 streamlit run app.py
 ```
 
-Open the URL Streamlit shows (usually http://localhost:8501) in your browser.
+Open http://localhost:8501
 
-## How to use the app
-1. Upload a TXT file in the "Upload a TXT file" area.
-2. Click "Process Document" — this extracts text, creates chunks, embeds them, and stores them in ChromaDB.
-3. Enter a question in the question box and click "Ask Question".
-4. The app will display the top-3 retrieved chunks and the generated answer.
+## 📖 Usage
 
-## Short explanation of RAG concepts (for students)
-- Chunking: splitting long documents into smaller, overlapping pieces so models can
-	process them within token or length limits while keeping context.
-- Embeddings: numeric vector representations of text that capture semantic meaning;
-	used to find similar pieces of text.
-- ChromaDB: a lightweight vector store that persists embeddings and documents and
-	supports efficient similarity search (retrieval).
-- Retrieval: finding the most relevant chunks for a user query using vector similarity.
-- Generation: an LLM composes the final answer using only the retrieved context and the
-	user question.
+1. Upload a TXT document.
+2. Click Process Document.
+3. Enter your question.
+4. Click Ask Question.
+5. View the generated answer and retrieved chunks.
 
-## Notes and troubleshooting
-- Ensure Ollama is running and accessible at the `OLLAMA_URL` used by the app.
-- The `chroma_db/` directory is created automatically and stores the DB; you can inspect
-	it or remove it to start fresh.
-- This project is intentionally minimal and uses simple functions to be easy to read.
+## 📊 Configuration
 
-If you want, I can add a `README` section that includes screenshots or expand the
-explanations further.
-# rag
+- Chunk size: 500
+- Chunk overlap: 50
+- Retrieved chunks: 3
+- Embedding model: nomic-embed-text
+- Generation model: llama3.2:1b
+
+## 🔮 Future Improvements
+
+- PDF and DOCX document support
+- Multiple document uploads
+- Improved chatbot interface
+- Conversation history
+- Retrieval evaluation
+- Cloud deployment
+
+## 👨‍💻 Author
+
+**Arun A**
+
+CSE Undergraduate | Aspiring Software Engineer
+
+- [GitHub](https://github.com/Arun-0807)
+- [LinkedIn](https://www.linkedin.com/in/arun-a-50315b353/)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
